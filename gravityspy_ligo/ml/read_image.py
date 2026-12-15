@@ -58,7 +58,7 @@ def read_grayscale(filename, resolution=0.3, x=[66, 532], y=[105, 671],
     image_data = rescale(image_data, resolution, mode='constant',
                          preserve_range='True', channel_axis=None)
 
-    dim = np.int(reduce(lambda x, y: x * y, image_data.shape))
+    dim = int(reduce(lambda x, y: x * y, image_data.shape))
     image_data = np.reshape(image_data, (dim))
     image_data = np.array(image_data, dtype='f')
 
